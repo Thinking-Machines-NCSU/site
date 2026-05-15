@@ -30,7 +30,7 @@ const weeks = [
 export function Events() {
   return (
     <section id="events" className="relative">
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 px-6 py-20 sm:px-10 md:grid-cols-12 md:gap-x-10 md:py-24">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 px-6 py-12 sm:px-10 md:grid-cols-12 md:items-stretch md:gap-x-10 md:py-14">
         <div className="md:col-span-5">
           <FadeIn>
             <p className="kicker mb-5 text-[color:var(--color-persimmon)]">Events</p>
@@ -100,9 +100,9 @@ export function Events() {
           </FadeIn>
         </div>
 
-        {/* Right panel: dark ink chamber bleeding to the page edge */}
+        {/* Right panel: dark ink chamber bleeding to the page edge, full section height */}
         <div className="relative mt-14 md:col-span-7 md:mt-0">
-          <div className="relative isolate aspect-[5/4] w-full overflow-hidden bg-[color:var(--color-ink)] md:mr-[-6vw] md:aspect-auto md:h-full md:min-h-[560px] md:w-[calc(100%+6vw)] lg:mr-[-10vw] lg:w-[calc(100%+10vw)]">
+          <div className="relative isolate aspect-[5/4] w-full overflow-hidden bg-[color:var(--color-ink)] md:mr-[-6vw] md:aspect-auto md:h-full md:w-[calc(100%+6vw)] lg:mr-[-10vw] lg:w-[calc(100%+10vw)]">
             <div
               aria-hidden
               className="absolute inset-0 opacity-[0.14]"

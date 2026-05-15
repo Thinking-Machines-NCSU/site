@@ -12,7 +12,7 @@ const stroke = "#dc5419";
 const items: Item[] = [
   {
     title: "AI News & Papers",
-    body: "Stay current on the latest research in AI through curated news and paper discussions.",
+    body: "Discuss the latest advances and key research through curated paper breakdowns.",
     Icon: () => (
       <svg viewBox="0 0 32 32" fill="none" stroke={stroke} strokeWidth="1.4" aria-hidden="true">
         <path d="M7 6h14v20H10a3 3 0 0 1-3-3V6Z" strokeLinejoin="round" />
@@ -23,7 +23,7 @@ const items: Item[] = [
   },
   {
     title: "Competitive Projects",
-    body: "Build end-to-end systems for competitions and real-world problems.",
+    body: "Build and iterate on AI and systems projects, including competitions.",
     Icon: () => (
       <svg viewBox="0 0 32 32" fill="none" stroke={stroke} strokeWidth="1.4" aria-hidden="true">
         <path d="M11 6h10v6a5 5 0 0 1-10 0V6Z" strokeLinejoin="round" />
@@ -33,8 +33,8 @@ const items: Item[] = [
     ),
   },
   {
-    title: "Core Concepts",
-    body: "Learn fundamentals like backpropagation, modeling, and system design.",
+    title: "Concept Deep Dives",
+    body: "Explore core ideas and model internals: backprop, GPUs, training, system design.",
     Icon: () => (
       <svg viewBox="0 0 32 32" fill="none" stroke={stroke} strokeWidth="1.4" aria-hidden="true">
         <rect x="9" y="9" width="14" height="14" rx="2" />
@@ -45,7 +45,7 @@ const items: Item[] = [
   },
   {
     title: "Workshops & Speakers",
-    body: "Host hands-on workshops and invite guest speakers from industry and research.",
+    body: "Hands-on workshops and guest speakers from industry and research.",
     Icon: () => (
       <svg viewBox="0 0 32 32" fill="none" stroke={stroke} strokeWidth="1.4" aria-hidden="true">
         <rect x="13" y="6" width="6" height="14" rx="3" />
@@ -54,8 +54,8 @@ const items: Item[] = [
     ),
   },
   {
-    title: "Community",
-    body: "A supportive community that learns, builds, and hangs out together.",
+    title: "Community & Game Nights",
+    body: "Build friendships and have some fun with people who care about the same things.",
     Icon: () => (
       <svg viewBox="0 0 32 32" fill="none" stroke={stroke} strokeWidth="1.4" aria-hidden="true">
         <circle cx="12" cy="12" r="3" />
@@ -78,8 +78,8 @@ const cardTints = [
 
 export function WhatWeDo() {
   return (
-    <section>
-      <div className="mx-auto max-w-[1280px] px-6 py-20 sm:px-10 md:py-24">
+    <section className="bg-[color:var(--color-ivory)]">
+      <div className="mx-auto max-w-[1280px] px-6 py-12 sm:px-10 md:py-14">
         <FadeIn>
           <SectionHeader title="What We Do" />
         </FadeIn>

@@ -16,7 +16,7 @@ export function Quote() {
         }}
       />
 
-      <div className="relative mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-x-8 gap-y-10 px-6 py-20 sm:px-10 md:grid-cols-12 md:py-24">
+      <div className="relative mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-x-8 gap-y-10 px-6 py-12 sm:px-10 md:grid-cols-12 md:py-14">
         <FadeIn className="md:col-span-7">
           <blockquote>
             <p

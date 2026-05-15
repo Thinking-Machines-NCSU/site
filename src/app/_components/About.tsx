@@ -52,20 +52,12 @@ const facts = [
   },
 ];
 
-const topics = [
-  { title: "AI News & Paper Breakdown", body: "Discuss the latest advances and key research." },
-  { title: "Project Work", body: "Build and iterate on AI and systems projects." },
-  { title: "Concept Deep Dives", body: "Explore core ideas and model internals." },
-  { title: "Workshops & Guest Speakers", body: "Learn from leaders and practitioners." },
-  { title: "Community & Game Nights", body: "Build friendships and have some fun." },
-];
-
 export function About() {
   return (
-    <section id="about" className="bg-[color:var(--color-ivory)]/45">
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-start gap-x-8 gap-y-12 px-6 py-20 sm:px-10 md:grid-cols-12 md:py-24">
+    <section id="about" className="bg-[color:var(--color-background)]">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-x-8 gap-y-12 px-6 py-12 sm:px-10 md:grid-cols-12 md:items-stretch md:gap-y-0 md:py-14 md:min-h-[480px]">
         <FadeIn className="md:col-span-5">
-          <div className="relative aspect-square w-full overflow-hidden bg-[color:var(--color-ink-soft)]">
+          <div className="relative aspect-square w-full overflow-hidden bg-[color:var(--color-ink-soft)] md:aspect-auto md:h-full md:min-h-[440px]">
             <Image
               src={team}
               alt="Five members of the Thinking Machines club gathered on a staircase in the NC State Entrepreneurship Garage"
@@ -84,7 +76,7 @@ export function About() {
           </div>
         </FadeIn>
 
-        <div className="md:col-span-5">
+        <div className="md:col-span-5 md:self-center">
           <FadeIn>
             <SectionHeader title="About Us" />
             <p className="mt-7 max-w-[44ch] text-[15.5px] leading-[1.75] text-[color:var(--color-ink-mute)]">
@@ -105,30 +97,10 @@ export function About() {
               </FadeIn>
             ))}
           </ul>
-
-          {/* Topics we cover — moved from Agenda */}
-          <FadeIn delay={facts.length * 80} className="mt-12">
-            <div className="flex items-center gap-4">
-              <p className="kicker text-[color:var(--color-copper)]">Topics we cover</p>
-              <span aria-hidden className="h-px flex-1 bg-[color:var(--color-copper)]/40" />
-            </div>
-            <dl className="mt-6 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
-              {topics.map((topic) => (
-                <div key={topic.title}>
-                  <dt className="text-[14px] font-medium leading-[1.35] text-[color:var(--color-ink)]">
-                    {topic.title}
-                  </dt>
-                  <dd className="mt-1 text-[13.5px] leading-[1.55] text-[color:var(--color-ink-mute)]">
-                    {topic.body}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </FadeIn>
         </div>
 
         {/* Decorative neuron blueprint */}
-        <div className="relative hidden md:col-span-2 md:block">
+        <div className="relative hidden md:col-span-2 md:block md:self-center">
           <div className="relative mr-[-4vw] aspect-square w-[calc(100%+4vw)] lg:mr-[-6vw] lg:w-[calc(100%+6vw)]">
             <Image
               src={neuron}
