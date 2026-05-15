@@ -1,0 +1,70 @@
+import Image from "next/image";
+import Link from "next/link";
+import hero from "../../../public/hero.png";
+
+export function Hero() {
+  return (
+    <section className="relative overflow-hidden">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-start gap-y-10 px-6 pt-10 pb-20 sm:px-10 md:grid-cols-12 md:gap-x-8 md:pt-14 md:pb-28">
+        <div className="md:col-span-7 lg:col-span-6">
+          <h1 className="font-display text-[clamp(52px,7.4vw,108px)] leading-[0.94] tracking-[-0.015em] text-[color:var(--color-ink)]">
+            THINKING
+            <br />
+            MACHINES
+          </h1>
+
+          <p className="font-display mt-6 text-[clamp(22px,2.4vw,30px)] leading-[1.2] text-[color:var(--color-persimmon)]">
+            We&rsquo;re Thinking Machines
+            <br className="hidden sm:inline" /> building Thinking Machines.
+          </p>
+
+          <p className="mt-7 max-w-[44ch] text-[15.5px] leading-[1.7] text-[color:var(--color-ink-mute)]">
+            A growing group of NCSU students. We train deep neural nets on large
+            datasets and meet weekly to learn, build, and push the state of AI
+            forward.
+          </p>
+
+          <Link
+            href="#"
+            className="group mt-9 inline-flex items-center gap-3 rounded-full bg-[color:var(--color-persimmon)] px-6 py-3.5 text-[14px] font-medium text-[color:var(--color-ivory)] shadow-[0_1px_0_rgba(32,33,32,0.08)] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#c64812] active:translate-y-px"
+          >
+            Join Thinking Machines
+            <span
+              aria-hidden
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[color:var(--color-ivory)]/15 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5"
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 14 14"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 7h10M8 3l4 4-4 4"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+          </Link>
+        </div>
+
+        <div className="relative md:col-span-5 md:col-start-8 lg:col-span-6 lg:col-start-7">
+          <div className="relative mr-[-4vw] aspect-[5/4] w-[calc(100%+4vw)] sm:mr-[-8vw] sm:w-[calc(100%+8vw)] md:mr-[-10vw] md:w-[calc(100%+10vw)] lg:mr-[-6vw] lg:w-[calc(100%+6vw)]">
+            <Image
+              src={hero}
+              alt="A copper-orange neuron illustration with a black wave of dotted network connections trailing beneath it"
+              fill
+              priority
+              sizes="(min-width: 1024px) 60vw, (min-width: 768px) 50vw, 100vw"
+              className="object-contain object-right"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

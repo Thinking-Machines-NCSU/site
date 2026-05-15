@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-ink: #202120;
+  --color-copper: #b66d28;
+  --color-persimmon: #dc5419;
+  --color-gold: #db9d2e;
+  --color-sand: #f2dbb2;
+  --color-ivory: #fdf3dd;
+  --color-background: #f3e6cf;
+
+  --color-ink-soft: #2c2d2c;
+  --color-ink-mute: #5a534a;
+  --color-line: #d8c6a3;
+  --color-line-soft: #e6d6b3;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: Arial, Helvetica, sans-serif;
-  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-ink-mute: var(--color-ink-mute);
+  --color-copper: var(--color-copper);
+  --color-persimmon: var(--color-persimmon);
+  --color-gold: var(--color-gold);
+  --color-sand: var(--color-sand);
+  --color-ivory: var(--color-ivory);
+  --color-background: var(--color-background);
+  --color-line: var(--color-line);
+  --color-line-soft: var(--color-line-soft);
+
+  --font-serif: var(--font-eb-garamond), "EB Garamond", "Cardo", Georgia, serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-background);
+  color: var(--color-ink);
   font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Selection in brand voice */
+::selection {
+  background: var(--color-persimmon);
+  color: var(--color-ivory);
+}
+
+/* Subtle scrollbar tint */
+* {
+  scrollbar-color: var(--color-copper) transparent;
+}
+
+/* Reusable kicker — small uppercase, tracked, mono */
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Display serif — used for the giant headlines */
+.font-display {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-feature-settings: "lnum", "kern";
+}
+
+/* Reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
