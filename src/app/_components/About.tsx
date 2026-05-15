@@ -1,5 +1,5 @@
 import Image from "next/image";
-import neuron from "../../../public/neuron.png";
+import neuron from "../../../public/neuron-no-bg-full-resolution.png";
 import team from "../../../public/team.png";
 import { SectionHeader } from "./SectionHeader";
 
@@ -54,7 +54,7 @@ const facts = [
 export function About() {
   return (
     <section className="border-t border-[color:var(--color-line)]/60 bg-[color:var(--color-ivory)]/45">
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-x-10 gap-y-12 px-6 py-20 sm:px-10 md:grid-cols-12 md:py-24">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-x-8 gap-y-12 px-6 py-16 sm:px-10 md:grid-cols-12 md:py-20">
         <div className="md:col-span-5">
           <div className="relative aspect-square w-full overflow-hidden bg-[color:var(--color-ink-soft)]">
             <Image
@@ -96,14 +96,15 @@ export function About() {
           </ul>
         </div>
 
+        {/* Decorative neuron blueprint — transparent PNG fills the right column edge-to-edge */}
         <div className="relative hidden md:col-span-2 md:block">
-          <div className="relative h-full min-h-[440px] w-full">
+          <div className="relative mr-[-4vw] aspect-square w-[calc(100%+4vw)] lg:mr-[-6vw] lg:w-[calc(100%+6vw)]">
             <Image
               src={neuron}
               alt=""
               fill
-              sizes="20vw"
-              className="object-contain object-right opacity-90"
+              sizes="(min-width: 1024px) 22vw, 25vw"
+              className="object-contain object-right"
             />
           </div>
         </div>

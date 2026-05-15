@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import hero from "../../../public/hero.png";
+import hero from "../../../public/hero-no-bg-full-resolution.png";
 
 export function Hero() {
   return (
     <section className="relative overflow-hidden">
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-start gap-y-10 px-6 pt-10 pb-20 sm:px-10 md:grid-cols-12 md:gap-x-8 md:pt-14 md:pb-28">
-        <div className="md:col-span-7 lg:col-span-6">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-y-8 px-6 pt-10 pb-16 sm:px-10 md:grid-cols-12 md:gap-x-6 md:pt-12 md:pb-20">
+        <div className="md:col-span-6 lg:col-span-5">
           <h1 className="font-display text-[clamp(52px,7.4vw,108px)] leading-[0.94] tracking-[-0.015em] text-[color:var(--color-ink)]">
             THINKING
             <br />
@@ -52,14 +52,15 @@ export function Hero() {
           </Link>
         </div>
 
-        <div className="relative md:col-span-5 md:col-start-8 lg:col-span-6 lg:col-start-7">
-          <div className="relative mr-[-4vw] aspect-[5/4] w-[calc(100%+4vw)] sm:mr-[-8vw] sm:w-[calc(100%+8vw)] md:mr-[-10vw] md:w-[calc(100%+10vw)] lg:mr-[-6vw] lg:w-[calc(100%+6vw)]">
+        {/* Transparent hero asset — bleed past the right page edge so the trailing wave continues off-page */}
+        <div className="relative md:col-span-6 md:col-start-7 lg:col-span-7 lg:col-start-6">
+          <div className="relative mr-[-6vw] aspect-[4/3] w-[calc(100%+6vw)] sm:mr-[-10vw] sm:w-[calc(100%+10vw)] md:mr-[-12vw] md:w-[calc(100%+12vw)] lg:mr-[-10vw] lg:w-[calc(100%+10vw)]">
             <Image
               src={hero}
               alt="A copper-orange neuron illustration with a black wave of dotted network connections trailing beneath it"
               fill
               priority
-              sizes="(min-width: 1024px) 60vw, (min-width: 768px) 50vw, 100vw"
+              sizes="(min-width: 1024px) 65vw, (min-width: 768px) 55vw, 110vw"
               className="object-contain object-right"
             />
           </div>
