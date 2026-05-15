@@ -1,5 +1,5 @@
 import { About } from "./_components/About";
-import { Agenda } from "./_components/Agenda";
+import { Events } from "./_components/Events";
 import { Footer } from "./_components/Footer";
 import { Header } from "./_components/Header";
 import { Hero } from "./_components/Hero";
@@ -14,7 +14,7 @@ export default function Home() {
       <main id="main">
         <Hero />
         <HowWeThink />
-        <Agenda />
+        <Events />
         <WhatWeDo />
         <About />
         <Quote />

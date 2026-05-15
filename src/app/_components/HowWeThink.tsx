@@ -1,10 +1,11 @@
+import { FadeIn } from "./FadeIn";
 import { SectionHeader } from "./SectionHeader";
 
 export function HowWeThink() {
   return (
-    <section className="border-t border-[color:var(--color-line)]/60 bg-[color:var(--color-ivory)]/55">
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-x-8 gap-y-10 px-6 py-16 sm:px-10 md:grid-cols-12 md:py-20">
-        <div className="md:col-span-5 md:col-start-1">
+    <section className="bg-[color:var(--color-ivory)]/55">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-x-8 gap-y-10 px-6 py-20 sm:px-10 md:grid-cols-12 md:py-24">
+        <FadeIn className="md:col-span-5 md:col-start-1">
           <SectionHeader
             title="How We Think"
             kicker="Understanding neural systems by building them."
@@ -19,10 +20,10 @@ export function HowWeThink() {
               weight update, one tokenizer, one training run at a time.
             </p>
           </div>
-        </div>
+        </FadeIn>
 
         {/* Transparent WebM lets the cream background show through; MP4 fallback for browsers without alpha WebM */}
-        <div className="md:col-span-7 md:col-start-6">
+        <FadeIn delay={150} className="md:col-span-7 md:col-start-6">
           <div className="relative aspect-square w-full">
             <video
               autoPlay
@@ -38,7 +39,7 @@ export function HowWeThink() {
               <source src="/BrandedNetworkPass.mp4" type="video/mp4" />
             </video>
           </div>
-        </div>
+        </FadeIn>
       </div>
     </section>
   );

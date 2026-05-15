@@ -1,3 +1,4 @@
+import { FadeIn } from "./FadeIn";
 import { SectionHeader } from "./SectionHeader";
 
 interface Item {
@@ -77,14 +78,18 @@ const cardTints = [
 
 export function WhatWeDo() {
   return (
-    <section className="border-t border-[color:var(--color-line)]/60">
+    <section>
       <div className="mx-auto max-w-[1280px] px-6 py-20 sm:px-10 md:py-24">
-        <SectionHeader title="What We Do" />
+        <FadeIn>
+          <SectionHeader title="What We Do" />
+        </FadeIn>
 
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
           {items.map((item, i) => (
-            <article
+            <FadeIn
+              as="article"
               key={item.title}
+              delay={i * 80}
               className={`${cardTints[i]} flex flex-col gap-5 px-6 py-8 transition-colors duration-300 hover:bg-[color:var(--color-sand)]`}
             >
               <div className="h-10 w-10">
@@ -96,7 +101,7 @@ export function WhatWeDo() {
               <p className="text-[13.5px] leading-[1.6] text-[color:var(--color-ink-mute)]">
                 {item.body}
               </p>
-            </article>
+            </FadeIn>
           ))}
         </div>
       </div>

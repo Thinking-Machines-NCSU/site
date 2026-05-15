@@ -1,6 +1,7 @@
 import Image from "next/image";
 import neuron from "../../../public/neuron-no-bg-full-resolution.png";
 import team from "../../../public/team.png";
+import { FadeIn } from "./FadeIn";
 import { SectionHeader } from "./SectionHeader";
 
 const stroke = "#dc5419";
@@ -51,11 +52,19 @@ const facts = [
   },
 ];
 
+const topics = [
+  { title: "AI News & Paper Breakdown", body: "Discuss the latest advances and key research." },
+  { title: "Project Work", body: "Build and iterate on AI and systems projects." },
+  { title: "Concept Deep Dives", body: "Explore core ideas and model internals." },
+  { title: "Workshops & Guest Speakers", body: "Learn from leaders and practitioners." },
+  { title: "Community & Game Nights", body: "Build friendships and have some fun." },
+];
+
 export function About() {
   return (
-    <section className="border-t border-[color:var(--color-line)]/60 bg-[color:var(--color-ivory)]/45">
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-x-8 gap-y-12 px-6 py-16 sm:px-10 md:grid-cols-12 md:py-20">
-        <div className="md:col-span-5">
+    <section id="about" className="bg-[color:var(--color-ivory)]/45">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-start gap-x-8 gap-y-12 px-6 py-20 sm:px-10 md:grid-cols-12 md:py-24">
+        <FadeIn className="md:col-span-5">
           <div className="relative aspect-square w-full overflow-hidden bg-[color:var(--color-ink-soft)]">
             <Image
               src={team}
@@ -73,30 +82,52 @@ export function About() {
               Spring &rsquo;26
             </span>
           </div>
-        </div>
+        </FadeIn>
 
         <div className="md:col-span-5">
-          <SectionHeader title="About Us" />
-          <p className="mt-7 max-w-[44ch] text-[15.5px] leading-[1.75] text-[color:var(--color-ink-mute)]">
-            Thinking Machines is a growing group of NCSU students passionate
-            about artificial intelligence and systems.
-          </p>
+          <FadeIn>
+            <SectionHeader title="About Us" />
+            <p className="mt-7 max-w-[44ch] text-[15.5px] leading-[1.75] text-[color:var(--color-ink-mute)]">
+              Thinking Machines is a growing group of NCSU students passionate
+              about artificial intelligence and systems.
+            </p>
+          </FadeIn>
 
           <ul className="mt-10 space-y-7">
             {facts.map((fact, i) => (
-              <li key={i} className="flex gap-5">
+              <FadeIn as="li" key={i} delay={i * 80} className="flex gap-5">
                 <div className="mt-0.5 h-7 w-7 shrink-0">
                   <fact.Icon />
                 </div>
                 <p className="text-[14.5px] leading-[1.6] text-[color:var(--color-ink-mute)]">
                   {fact.body}
                 </p>
-              </li>
+              </FadeIn>
             ))}
           </ul>
+
+          {/* Topics we cover — moved from Agenda */}
+          <FadeIn delay={facts.length * 80} className="mt-12">
+            <div className="flex items-center gap-4">
+              <p className="kicker text-[color:var(--color-copper)]">Topics we cover</p>
+              <span aria-hidden className="h-px flex-1 bg-[color:var(--color-copper)]/40" />
+            </div>
+            <dl className="mt-6 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
+              {topics.map((topic) => (
+                <div key={topic.title}>
+                  <dt className="text-[14px] font-medium leading-[1.35] text-[color:var(--color-ink)]">
+                    {topic.title}
+                  </dt>
+                  <dd className="mt-1 text-[13.5px] leading-[1.55] text-[color:var(--color-ink-mute)]">
+                    {topic.body}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </FadeIn>
         </div>
 
-        {/* Decorative neuron blueprint — transparent PNG fills the right column edge-to-edge */}
+        {/* Decorative neuron blueprint */}
         <div className="relative hidden md:col-span-2 md:block">
           <div className="relative mr-[-4vw] aspect-square w-[calc(100%+4vw)] lg:mr-[-6vw] lg:w-[calc(100%+6vw)]">
             <Image
