@@ -78,7 +78,7 @@ const cardTints = [
 
 export function WhatWeDo() {
   return (
-    <section className="bg-[color:var(--color-ivory)]">
+    <section className="bg-[color:var(--color-background)]">
       <div className="mx-auto max-w-[1280px] px-6 py-12 sm:px-10 md:py-14">
         <FadeIn>
           <SectionHeader title="What We Do" />

@@ -3,9 +3,9 @@ import { SectionHeader } from "./SectionHeader";
 
 export function HowWeThink() {
   return (
-    <section className="bg-[color:var(--color-ivory)]">
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-x-8 gap-y-10 px-6 py-12 sm:px-10 md:grid-cols-12 md:items-stretch md:py-14 md:min-h-[460px]">
-        <FadeIn className="md:col-span-5 md:col-start-1 md:self-center">
+    <section className="relative bg-[color:var(--color-background)]">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 md:grid-cols-12 md:items-stretch md:gap-x-10">
+        <FadeIn className="px-6 py-14 sm:px-10 md:col-span-5 md:py-16 md:self-center">
           <SectionHeader
             title="How We Think"
             kicker="Understanding neural systems by building them."
@@ -22,9 +22,9 @@ export function HowWeThink() {
           </div>
         </FadeIn>
 
-        {/* Transparent WebM lets the cream background show through; 4K MP4 fallback for browsers without alpha WebM */}
-        <FadeIn delay={150} className="md:col-span-7 md:col-start-6">
-          <div className="relative aspect-[4/3] w-full md:aspect-auto md:h-full md:min-h-[420px]">
+        {/* Right video column — on md+, absolutely fills the row top-to-bottom and bleeds past the right viewport edge. */}
+        <FadeIn delay={150} className="relative md:col-span-7">
+          <div className="relative aspect-[4/3] w-full md:absolute md:inset-y-0 md:left-0 md:right-[-6vw] md:aspect-auto md:h-auto md:w-auto lg:right-[-10vw]">
             <video
               autoPlay
               loop

@@ -54,7 +54,7 @@ export function Header() {
 
         <Link
           href="#"
-          className="group inline-flex items-center gap-2 rounded-full bg-[color:var(--color-persimmon)] px-5 py-2.5 text-[13px] font-medium text-[color:var(--color-ivory)] shadow-[0_1px_0_rgba(32,33,32,0.08)] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#c64812] active:translate-y-px"
+          className="group inline-flex items-center gap-2 bg-[color:var(--color-persimmon)] px-5 py-2.5 text-[13px] font-medium text-[color:var(--color-ivory)] shadow-[0_1px_0_rgba(32,33,32,0.08)] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#c64812] active:translate-y-px"
         >
           Join Thinking Machines
         </Link>

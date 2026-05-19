@@ -1,6 +1,6 @@
 import Image from "next/image";
 import neuron from "../../../public/neuron-no-bg-full-resolution.png";
-import team from "../../../public/team.png";
+import team from "../../../public/team-new.jpg";
 import { FadeIn } from "./FadeIn";
 import { SectionHeader } from "./SectionHeader";
 
@@ -58,14 +58,14 @@ export function About() {
       <div className="mx-auto grid max-w-[1280px] grid-cols-1 md:grid-cols-12 md:items-stretch md:gap-x-8">
         {/* Team photo — on md+ it absolutely fills its column (= section height) and bleeds left past the viewport edge */}
         <FadeIn className="relative md:col-span-5">
-          <div className="relative aspect-square w-full overflow-hidden bg-[color:var(--color-ink-soft)] md:absolute md:inset-y-0 md:left-[-6vw] md:right-0 md:aspect-auto md:h-auto md:w-auto lg:left-[-10vw]">
+          <div className="relative aspect-[5/4] w-full overflow-hidden bg-[color:var(--color-ink-soft)] md:absolute md:inset-y-0 md:left-[-6vw] md:right-0 md:aspect-auto md:h-auto md:w-auto lg:left-[-10vw]">
             <Image
               src={team}
-              alt="Five members of the Thinking Machines club gathered on a staircase in the NC State Entrepreneurship Garage"
+              alt="Members of the Thinking Machines club gathered on a staircase in the NC State Entrepreneurship Garage"
               fill
               sizes="(min-width: 768px) 50vw, 100vw"
               placeholder="blur"
-              className="object-cover"
+              className="object-cover object-top"
             />
             <div
               aria-hidden
@@ -100,14 +100,14 @@ export function About() {
           </ul>
         </div>
 
-        {/* Neuron decoration — bleeds right; centered vertically in the section */}
-        <div className="relative hidden md:col-span-2 md:block md:self-center">
-          <div className="relative mr-[-4vw] aspect-square w-[calc(100%+4vw)] lg:mr-[-6vw] lg:w-[calc(100%+6vw)]">
+        {/* Neuron decoration — fills the section vertically and bleeds past the right viewport edge */}
+        <div className="relative hidden md:col-span-2 md:block">
+          <div className="relative aspect-square w-full md:absolute md:inset-y-0 md:left-0 md:right-[-6vw] md:aspect-auto md:h-auto md:w-auto lg:right-[-10vw]">
             <Image
               src={neuron}
               alt=""
               fill
-              sizes="(min-width: 1024px) 22vw, 25vw"
+              sizes="(min-width: 1024px) 30vw, 25vw"
               className="object-contain object-right"
             />
           </div>

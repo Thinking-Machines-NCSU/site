@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import timeSeries from "../../../public/time-series.png";
+import timeSeries from "../../../public/time-series-new.png";
 import { FadeIn } from "./FadeIn";
 import { SectionHeader } from "./SectionHeader";
 
@@ -81,7 +81,7 @@ export function Events() {
               className="group mt-12 inline-flex items-center gap-3 text-[14px] font-medium text-[color:var(--color-ink)] transition-colors hover:text-[color:var(--color-persimmon)]"
             >
               See full schedule
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[color:var(--color-ink)]/25 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:border-[color:var(--color-persimmon)]/60">
+              <span className="inline-flex h-7 w-7 items-center justify-center border border-[color:var(--color-ink)]/25 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:border-[color:var(--color-persimmon)]/60">
                 <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
                   <path
                     d="M1 5h7M5 1l4 4-4 4"
@@ -96,37 +96,16 @@ export function Events() {
           </FadeIn>
         </div>
 
-        {/* Right panel: dark ink chamber. On md+, absolutely positioned to fill the row
-            top-to-bottom (no section padding to escape) and bleed past the right viewport edge. */}
+        {/* Right panel: time-series illustration. On md+, absolutely fills the row
+            top-to-bottom and bleeds past the right viewport edge. */}
         <div className="relative md:col-span-7">
-          <div className="relative isolate aspect-[5/4] w-full overflow-hidden bg-[color:var(--color-ink)] md:absolute md:inset-y-0 md:left-0 md:right-[-6vw] md:aspect-auto md:h-auto md:w-auto lg:right-[-10vw]">
-            <div
-              aria-hidden
-              className="absolute inset-0 opacity-[0.14]"
-              style={{
-                backgroundImage:
-                  "linear-gradient(to right, #db9d2e 1px, transparent 1px), linear-gradient(to bottom, #db9d2e 1px, transparent 1px)",
-                backgroundSize: "48px 48px",
-              }}
-            />
+          <div className="relative isolate aspect-[2/1] w-full overflow-hidden md:absolute md:inset-y-0 md:left-0 md:right-[-6vw] md:aspect-auto md:h-auto md:w-auto lg:right-[-10vw]">
             <Image
               src={timeSeries}
-              alt="Hand-drawn training loss curves overlaid with calculus annotations"
+              alt="Copper waves and training-loss curves overlaid with calculus annotations"
               fill
               sizes="(min-width: 768px) 65vw, 100vw"
-              className="object-cover"
-              style={{
-                filter:
-                  "invert(1) hue-rotate(180deg) saturate(1.6) brightness(0.92) contrast(1.05)",
-              }}
-            />
-            <div
-              aria-hidden
-              className="absolute inset-0 bg-[color:var(--color-ink)]/20 mix-blend-multiply"
-            />
-            <div
-              aria-hidden
-              className="absolute inset-0 bg-gradient-to-tr from-[color:var(--color-ink)]/85 via-transparent to-transparent"
+              className="object-cover object-center"
             />
           </div>
         </div>
