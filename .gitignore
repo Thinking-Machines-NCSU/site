@@ -36,6 +36,14 @@ yarn-error.log*
 # vercel
 .vercel
 
+# screenshots and test artifacts
+.playwright-mcp/
+tm-v*.png
+tm-events.png
+tm-about.png
+tm-quote.png
+tm-hero*.png
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

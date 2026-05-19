@@ -4,9 +4,9 @@ import hero from "../../../public/hero-no-bg-full-resolution.png";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-y-8 px-6 pt-6 pb-8 sm:px-10 md:grid-cols-12 md:items-stretch md:gap-x-6 md:pt-8 md:pb-10 md:min-h-[520px]">
-        <div className="md:col-span-6 lg:col-span-5 md:self-center">
+    <section className="relative overflow-hidden bg-[color:var(--color-background)]">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-y-8 px-6 pt-6 sm:px-10 md:grid-cols-12 md:items-stretch md:gap-x-6 md:pt-10 md:min-h-[560px]">
+        <div className="md:col-span-7 lg:col-span-6 md:self-center md:pb-12">
           <h1 className="font-display text-[clamp(52px,7.4vw,108px)] leading-[0.94] tracking-[-0.015em] text-[color:var(--color-ink)]">
             THINKING
             <br />
@@ -52,16 +52,17 @@ export function Hero() {
           </Link>
         </div>
 
-        {/* Transparent hero asset — fills section vertically and bleeds past the right page edge */}
-        <div className="relative md:col-span-6 md:col-start-7 lg:col-span-7 lg:col-start-6">
-          <div className="relative mr-[-6vw] aspect-[4/3] w-[calc(100%+6vw)] sm:mr-[-10vw] sm:w-[calc(100%+10vw)] md:mr-[-12vw] md:aspect-auto md:h-full md:min-h-[480px] md:w-[calc(100%+12vw)] lg:mr-[-10vw] lg:w-[calc(100%+10vw)]">
+        {/* Hero image — on md+ absolutely fills its column (= section row height) and
+            bleeds past the right viewport edge. No bottom gap. */}
+        <div className="relative md:col-span-5 md:col-start-8 lg:col-span-6 lg:col-start-7">
+          <div className="relative aspect-[4/3] w-[calc(100%+6vw)] mr-[-6vw] sm:mr-[-10vw] sm:w-[calc(100%+10vw)] md:absolute md:inset-y-0 md:left-0 md:right-[-12vw] md:aspect-auto md:h-auto md:w-auto lg:right-[-10vw]">
             <Image
               src={hero}
               alt="A copper-orange neuron illustration with a black wave of dotted network connections trailing beneath it"
               fill
               priority
-              sizes="(min-width: 1024px) 65vw, (min-width: 768px) 55vw, 110vw"
-              className="object-contain object-right md:object-right-bottom md:scale-110"
+              sizes="(min-width: 1024px) 60vw, (min-width: 768px) 55vw, 110vw"
+              className="object-contain object-right md:object-right-bottom"
             />
           </div>
         </div>

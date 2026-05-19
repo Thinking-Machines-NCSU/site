@@ -54,15 +54,16 @@ const facts = [
 
 export function About() {
   return (
-    <section id="about" className="bg-[color:var(--color-background)]">
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-x-8 gap-y-12 px-6 py-12 sm:px-10 md:grid-cols-12 md:items-stretch md:gap-y-0 md:py-14 md:min-h-[480px]">
-        <FadeIn className="md:col-span-5">
-          <div className="relative aspect-square w-full overflow-hidden bg-[color:var(--color-ink-soft)] md:aspect-auto md:h-full md:min-h-[440px]">
+    <section id="about" className="relative bg-[color:var(--color-background)]">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 md:grid-cols-12 md:items-stretch md:gap-x-8">
+        {/* Team photo — on md+ it absolutely fills its column (= section height) and bleeds left past the viewport edge */}
+        <FadeIn className="relative md:col-span-5">
+          <div className="relative aspect-square w-full overflow-hidden bg-[color:var(--color-ink-soft)] md:absolute md:inset-y-0 md:left-[-6vw] md:right-0 md:aspect-auto md:h-auto md:w-auto lg:left-[-10vw]">
             <Image
               src={team}
               alt="Five members of the Thinking Machines club gathered on a staircase in the NC State Entrepreneurship Garage"
               fill
-              sizes="(min-width: 768px) 40vw, 100vw"
+              sizes="(min-width: 768px) 50vw, 100vw"
               placeholder="blur"
               className="object-cover"
             />
@@ -76,7 +77,7 @@ export function About() {
           </div>
         </FadeIn>
 
-        <div className="md:col-span-5 md:self-center">
+        <div className="px-6 py-14 sm:px-10 md:col-span-5 md:py-16 md:self-center">
           <FadeIn>
             <SectionHeader title="About Us" />
             <p className="mt-7 max-w-[44ch] text-[15.5px] leading-[1.75] text-[color:var(--color-ink-mute)]">
@@ -99,7 +100,7 @@ export function About() {
           </ul>
         </div>
 
-        {/* Decorative neuron blueprint */}
+        {/* Neuron decoration — bleeds right; centered vertically in the section */}
         <div className="relative hidden md:col-span-2 md:block md:self-center">
           <div className="relative mr-[-4vw] aspect-square w-[calc(100%+4vw)] lg:mr-[-6vw] lg:w-[calc(100%+6vw)]">
             <Image

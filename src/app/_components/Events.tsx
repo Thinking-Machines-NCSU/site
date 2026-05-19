@@ -29,9 +29,9 @@ const weeks = [
 
 export function Events() {
   return (
-    <section id="events" className="relative">
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 px-6 py-12 sm:px-10 md:grid-cols-12 md:items-stretch md:gap-x-10 md:py-14">
-        <div className="md:col-span-5">
+    <section id="events" className="relative bg-[color:var(--color-background)]">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 md:grid-cols-12 md:items-stretch md:gap-x-10">
+        <div className="px-6 py-12 sm:px-10 md:col-span-5 md:py-14">
           <FadeIn>
             <p className="kicker mb-5 text-[color:var(--color-persimmon)]">Events</p>
             <SectionHeader
@@ -46,20 +46,17 @@ export function Events() {
               const isLast = i === weeks.length - 1;
               return (
                 <FadeIn key={week.title} as="li" delay={i * 90} className="relative pl-[120px] pb-9 last:pb-0">
-                  {/* Date column */}
                   <div className="absolute left-0 top-0 w-[92px]">
                     <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[color:var(--color-ink-mute)]">
                       Week {n}
                     </p>
                   </div>
 
-                  {/* Square marker on the divider */}
                   <span
                     aria-hidden
                     className="absolute left-[105px] top-[3px] block h-3 w-3 border border-[color:var(--color-persimmon)] bg-[color:var(--color-ivory)]"
                   />
 
-                  {/* Continuous divider, drawn per-item from marker down to next marker */}
                   {!isLast && (
                     <span
                       aria-hidden
@@ -67,7 +64,6 @@ export function Events() {
                     />
                   )}
 
-                  {/* Content column */}
                   <h3 className="font-display text-[19px] leading-[1.3] tracking-[-0.005em] text-[color:var(--color-ink)]">
                     {week.title}
                   </h3>
@@ -100,9 +96,10 @@ export function Events() {
           </FadeIn>
         </div>
 
-        {/* Right panel: dark ink chamber bleeding to the page edge, full section height */}
-        <div className="relative mt-14 md:col-span-7 md:mt-0">
-          <div className="relative isolate aspect-[5/4] w-full overflow-hidden bg-[color:var(--color-ink)] md:mr-[-6vw] md:aspect-auto md:h-full md:w-[calc(100%+6vw)] lg:mr-[-10vw] lg:w-[calc(100%+10vw)]">
+        {/* Right panel: dark ink chamber. On md+, absolutely positioned to fill the row
+            top-to-bottom (no section padding to escape) and bleed past the right viewport edge. */}
+        <div className="relative md:col-span-7">
+          <div className="relative isolate aspect-[5/4] w-full overflow-hidden bg-[color:var(--color-ink)] md:absolute md:inset-y-0 md:left-0 md:right-[-6vw] md:aspect-auto md:h-auto md:w-auto lg:right-[-10vw]">
             <div
               aria-hidden
               className="absolute inset-0 opacity-[0.14]"
