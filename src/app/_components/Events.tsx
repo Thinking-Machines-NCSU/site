@@ -29,13 +29,25 @@ const weeks = [
 
 export function Events() {
   return (
-    <section id="events" className="relative bg-[color:var(--color-background)]">
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 md:grid-cols-12 md:items-stretch md:gap-x-10">
+    <section id="events" className="relative overflow-hidden bg-[color:var(--color-background)]">
+      {/* Section-absolute image — anchored to viewport right at every width on md+.
+          On mobile (< md) it stacks below text via flow. */}
+      <div className="relative aspect-[2/1] w-full overflow-hidden md:absolute md:inset-y-0 md:right-0 md:left-[50%] md:aspect-auto md:h-auto md:w-auto lg:left-[58.333%]">
+        <Image
+          src={timeSeries}
+          alt="Copper waves and training-loss curves overlaid with calculus annotations"
+          fill
+          sizes="(min-width: 768px) 50vw, 100vw"
+          className="object-cover object-center"
+        />
+      </div>
+
+      <div className="relative mx-auto grid max-w-[1280px] grid-cols-1 md:grid-cols-12">
         <div className="px-6 py-12 sm:px-10 md:col-span-5 md:py-14">
           <FadeIn>
             <p className="kicker mb-5 text-[color:var(--color-persimmon)]">Events</p>
             <SectionHeader
-              title="Spring &rsquo;26"
+              title="Fall &rsquo;26"
               kicker="A semester of building, in public."
             />
           </FadeIn>
@@ -94,20 +106,6 @@ export function Events() {
               </span>
             </Link>
           </FadeIn>
-        </div>
-
-        {/* Right panel: time-series illustration. On md+, absolutely fills the row
-            top-to-bottom and bleeds past the right viewport edge. */}
-        <div className="relative md:col-span-7">
-          <div className="relative isolate aspect-[2/1] w-full overflow-hidden md:absolute md:inset-y-0 md:left-0 md:right-[-6vw] md:aspect-auto md:h-auto md:w-auto lg:right-[-10vw]">
-            <Image
-              src={timeSeries}
-              alt="Copper waves and training-loss curves overlaid with calculus annotations"
-              fill
-              sizes="(min-width: 768px) 65vw, 100vw"
-              className="object-cover object-center"
-            />
-          </div>
         </div>
       </div>
     </section>

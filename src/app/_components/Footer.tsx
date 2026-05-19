@@ -9,16 +9,15 @@ const footerNav = [
   { label: "Projects", href: "#projects" },
 ];
 
-// Small abstract neuron mark drawn inline so it crisp-renders and theme-tints.
 function NeuronMark() {
   return (
     <svg
       viewBox="0 0 64 64"
-      width="64"
-      height="64"
+      width="28"
+      height="28"
       fill="none"
       stroke="#b66d28"
-      strokeWidth="0.8"
+      strokeWidth="0.9"
       aria-hidden="true"
     >
       <circle cx="32" cy="32" r="6" />
@@ -43,19 +42,21 @@ function NeuronMark() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-[color:var(--color-line)]/60">
-      <div className="mx-auto flex max-w-[1280px] flex-col items-start gap-10 px-6 py-10 sm:px-10 md:flex-row md:items-center md:justify-between md:py-12">
-        <Link href="/" className="flex items-center gap-3">
-          <Image src="/TMNewLogo.png" alt="" width={40} height={40} />
-          <span className="font-display text-[14px] leading-[1.05] tracking-[0.02em] text-[color:var(--color-ink)]">
-            THINKING
-            <br />
-            MACHINES
+    <footer className="border-t border-[color:var(--color-copper)]/15 bg-[color:var(--color-background)]">
+      <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 py-3 sm:px-10">
+        <Link href="/" className="flex items-center gap-2.5">
+          <Image src="/TMNewLogo.png" alt="" width={24} height={24} />
+          <span className="font-display text-[13px] tracking-[0.02em] text-[color:var(--color-ink)]">
+            Thinking Machines
           </span>
         </Link>
 
+        <p className="text-[12px] text-[color:var(--color-ink-mute)]">
+          NCSU &middot; Curious minds, neural systems.
+        </p>
+
         <nav aria-label="Footer">
-          <ul className="flex flex-wrap items-center gap-x-9 gap-y-3 text-[14px] text-[color:var(--color-ink-mute)]">
+          <ul className="flex flex-wrap items-center gap-x-6 text-[12px] text-[color:var(--color-ink-mute)]">
             {footerNav.map((item) => (
               <li key={item.label}>
                 <Link
@@ -69,15 +70,7 @@ export function Footer() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-5">
-          <div className="text-right text-[13px] leading-[1.5]">
-            <div className="text-[color:var(--color-ink-mute)]">Curious minds.</div>
-            <div className="text-[color:var(--color-persimmon)]">
-              Neural systems. Real impact.
-            </div>
-          </div>
-          <NeuronMark />
-        </div>
+        <NeuronMark />
       </div>
     </footer>
   );

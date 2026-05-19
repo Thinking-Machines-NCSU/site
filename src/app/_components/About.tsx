@@ -54,9 +54,21 @@ const facts = [
 
 export function About() {
   return (
-    <section id="about" className="relative bg-[color:var(--color-background)]">
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 md:grid-cols-12 md:items-stretch md:gap-x-8">
-        {/* Team photo — on md+ it absolutely fills its column (= section height) and bleeds left past the viewport edge */}
+    <section id="about" className="relative overflow-hidden bg-[color:var(--color-background)]">
+      {/* Section-absolute neuron — anchored to viewport right at every width on md+,
+          substantially larger than the previous col-span-2 (~213px). */}
+      <div className="relative hidden aspect-square w-full md:absolute md:inset-y-0 md:right-0 md:left-[75%] md:block md:aspect-auto md:h-auto md:w-auto lg:left-[72%]">
+        <Image
+          src={neuron}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 28vw, 25vw"
+          className="object-contain object-right"
+        />
+      </div>
+
+      <div className="relative mx-auto grid max-w-[1280px] grid-cols-1 md:grid-cols-12 md:items-stretch md:gap-x-8">
+        {/* Team photo — bleeds left past the viewport edge */}
         <FadeIn className="relative md:col-span-5">
           <div className="relative aspect-[5/4] w-full overflow-hidden bg-[color:var(--color-ink-soft)] md:absolute md:inset-y-0 md:left-[-6vw] md:right-0 md:aspect-auto md:h-auto md:w-auto lg:left-[-10vw]">
             <Image
@@ -72,7 +84,7 @@ export function About() {
               className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[color:var(--color-ink)]/55 to-transparent"
             />
             <span className="kicker absolute bottom-4 left-5 text-[color:var(--color-ivory)]">
-              Spring &rsquo;26
+              Fall &rsquo;26
             </span>
           </div>
         </FadeIn>
@@ -98,19 +110,6 @@ export function About() {
               </FadeIn>
             ))}
           </ul>
-        </div>
-
-        {/* Neuron decoration — fills the section vertically and bleeds past the right viewport edge */}
-        <div className="relative hidden md:col-span-2 md:block">
-          <div className="relative aspect-square w-full md:absolute md:inset-y-0 md:left-0 md:right-[-6vw] md:aspect-auto md:h-auto md:w-auto lg:right-[-10vw]">
-            <Image
-              src={neuron}
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 30vw, 25vw"
-              className="object-contain object-right"
-            />
-          </div>
         </div>
       </div>
     </section>

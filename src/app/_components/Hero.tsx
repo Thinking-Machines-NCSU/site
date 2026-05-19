@@ -5,9 +5,7 @@ import hero from "../../../public/hero-new.png";
 export function Hero() {
   return (
     <section className="relative overflow-hidden bg-[color:var(--color-background)]">
-      {/* Full-bleed hero illustration — fills the section edge-to-edge.
-          Image has cream bg matching section bg, so no visible image edge.
-          object-right keeps neuron+wave anchored to the right; left empty cream gets the text overlay. */}
+      {/* Full-bleed hero illustration */}
       <div className="absolute inset-0 z-0">
         <Image
           src={hero}
@@ -19,8 +17,14 @@ export function Hero() {
         />
       </div>
 
+      {/* Gradient overlay — cream → transparent across the left ~55%, ensures text legibility. */}
+      <div
+        aria-hidden
+        className="absolute inset-0 z-[5] bg-gradient-to-r from-[color:var(--color-background)] from-15% via-[color:var(--color-background)]/45 via-55% to-transparent"
+      />
+
       <div className="relative z-10 mx-auto flex max-w-[1280px] items-center px-6 sm:px-10 min-h-[clamp(460px,56vw,720px)]">
-        <div className="max-w-[44ch]">
+        <div className="max-w-[44ch] [backdrop-filter:blur(1.5px)]">
           <h1 className="font-display text-[clamp(52px,7.4vw,108px)] leading-[0.94] tracking-[-0.015em] text-[color:var(--color-ink)]">
             THINKING
             <br />

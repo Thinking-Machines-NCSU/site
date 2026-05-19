@@ -41,7 +41,7 @@ export function Header() {
                   href={item.href}
                   className={
                     item.active
-                      ? "relative text-[color:var(--color-ink)] after:absolute after:-bottom-1.5 after:left-1/2 after:h-px after:w-5 after:-translate-x-1/2 after:bg-[color:var(--color-persimmon)]"
+                      ? "relative text-[color:var(--color-ink)] after:absolute after:-bottom-1.5 after:left-1/2 after:h-1 after:w-1 after:-translate-x-1/2 after:bg-[color:var(--color-persimmon)]"
                       : "transition-colors hover:text-[color:var(--color-ink)]"
                   }
                 >
