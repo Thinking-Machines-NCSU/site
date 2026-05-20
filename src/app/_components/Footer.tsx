@@ -46,17 +46,17 @@ export function Footer() {
       <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-4 sm:px-8 md:px-10 lg:px-14">
         <Link href="/" className="flex items-center gap-2.5">
           <Image src="/TMNewLogo.png" alt="" width={24} height={24} />
-          <span className="font-display text-[13px] tracking-[0.02em] text-[color:var(--color-ink)]">
+          <span className="font-link text-[11px] uppercase tracking-[0.14em] text-[color:var(--color-ink)]">
             Thinking Machines
           </span>
         </Link>
 
-        <p className="text-[12px] text-[color:var(--color-ink-mute)]">
+        <p className="font-link text-[10px] uppercase tracking-[0.14em] text-[color:var(--color-ink-mute)]">
           NCSU &middot; Curious minds, neural systems.
         </p>
 
         <nav aria-label="Footer">
-          <ul className="flex flex-wrap items-center gap-x-6 text-[12px] text-[color:var(--color-ink-mute)]">
+          <ul className="font-link flex flex-wrap items-center gap-x-6 text-[11px] uppercase tracking-[0.14em] text-[color:var(--color-ink-mute)]">
             {footerNav.map((item) => (
               <li key={item.label}>
                 <Link

@@ -14,7 +14,7 @@ export function Quote() {
           alt="Backpropagation equations, a small neural network diagram, and copper waves on a dark research notebook"
           fill
           sizes="(min-width: 1024px) 58vw, 100vw"
-          className="object-cover object-center"
+          className="object-cover object-[20%_center]"
         />
       }
     >

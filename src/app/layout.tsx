@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
-import { EB_Garamond, Geist, Geist_Mono } from "next/font/google";
+import { Azeret_Mono, Chakra_Petch, Zen_Old_Mincho } from "next/font/google";
 import "./globals.css";
 
-const ebGaramond = EB_Garamond({
+const chakraPetch = Chakra_Petch({
   subsets: ["latin"],
-  variable: "--font-eb-garamond",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-chakra-petch",
   display: "swap",
 });
 
-const geist = Geist({
+const zenOldMincho = Zen_Old_Mincho({
   subsets: ["latin"],
-  variable: "--font-geist",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-zen-old-mincho",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const azeretMono = Azeret_Mono({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  variable: "--font-azeret-mono",
   display: "swap",
 });
 
@@ -41,7 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${ebGaramond.variable} ${geist.variable} ${geistMono.variable}`}
+      className={`${chakraPetch.variable} ${zenOldMincho.variable} ${azeretMono.variable}`}
     >
       <body>{children}</body>
     </html>

@@ -14,6 +14,9 @@
   --color-line: #d8c6a3;
   --color-line-soft: #e6d6b3;
 
+  --color-button: #cc8800;
+  --color-button-hover: #b07600;
+
   --panel-pad-x: clamp(24px, 4.5vw, 64px);
   --panel-pad-y: clamp(40px, 6vw, 88px);
 }
@@ -30,10 +33,13 @@
   --color-background: var(--color-background);
   --color-line: var(--color-line);
   --color-line-soft: var(--color-line-soft);
+  --color-button: var(--color-button);
+  --color-button-hover: var(--color-button-hover);
 
-  --font-serif: var(--font-eb-garamond), "EB Garamond", "Cardo", Georgia, serif;
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-display: var(--font-chakra-petch), "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-zen-old-mincho), "Zen Old Mincho", "Cardo", "Source Han Serif", Georgia, serif;
+  --font-sans: var(--font-zen-old-mincho), "Zen Old Mincho", "Cardo", Georgia, serif;
+  --font-mono: var(--font-azeret-mono), "Azeret Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 html,
@@ -65,12 +71,19 @@ body {
   text-transform: uppercase;
 }
 
-/* Display serif — used for the giant headlines */
+/* Display — Chakra Petch sans for headlines & subheadings (neo-mirai tech voice) */
 .font-display {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.005em;
   font-feature-settings: "lnum", "kern";
+}
+
+/* Logo, nav links, footer labels — Azeret Mono */
+.font-link {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.02em;
 }
 
 /* Reduce motion preference */

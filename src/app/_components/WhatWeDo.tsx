@@ -32,16 +32,14 @@ export function WhatWeDo() {
       tone="persimmon"
       title="What We Do"
       media={
-        <div className="absolute inset-0 bg-[color:var(--color-ink)] flex items-center justify-center p-[clamp(24px,5vw,64px)]">
-          <div className="relative h-full w-full">
-            <Image
-              src={neuron}
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 58vw, 100vw"
-              className="object-contain object-center"
-            />
-          </div>
+        <div className="absolute inset-0 bg-[color:var(--color-ink)] overflow-hidden">
+          <Image
+            src={neuron}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            className="object-cover object-center scale-110"
+          />
         </div>
       }
     >

@@ -44,7 +44,7 @@ export function Header() {
             priority
             className="shrink-0"
           />
-          <span className="font-display text-[15px] leading-[1.05] tracking-[0.02em] text-[color:var(--color-ink)]">
+          <span className="font-link text-[12px] uppercase leading-[1.15] tracking-[0.14em] text-[color:var(--color-ink)]">
             THINKING
             <br />
             MACHINES
@@ -52,14 +52,14 @@ export function Header() {
         </Link>
 
         <nav aria-label="Primary" className="hidden md:block">
-          <ul className="flex items-center gap-8 text-[14px] text-[color:var(--color-ink-soft)]">
+          <ul className="font-link flex items-center gap-8 text-[12px] uppercase tracking-[0.14em] text-[color:var(--color-ink-soft)]">
             {navItems.map((item) => (
               <li key={item.label}>
                 <Link
                   href={item.href}
                   className={
                     item.active
-                      ? "relative text-[color:var(--color-ink)] after:absolute after:-bottom-1.5 after:left-1/2 after:h-1 after:w-1 after:-translate-x-1/2 after:bg-[color:var(--color-persimmon)]"
+                      ? "relative text-[color:var(--color-ink)] after:absolute after:-bottom-1.5 after:left-1/2 after:h-1 after:w-1 after:-translate-x-1/2 after:bg-[color:var(--color-button)]"
                       : "transition-colors hover:text-[color:var(--color-ink)]"
                   }
                 >
@@ -73,7 +73,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <Link
             href="#"
-            className="hidden sm:inline-flex group items-center gap-2 bg-[color:var(--color-persimmon)] px-5 py-2.5 text-[13px] font-medium text-[color:var(--color-ivory)] shadow-[0_1px_0_rgba(32,33,32,0.08)] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#c64812] active:translate-y-px"
+            className="font-link hidden sm:inline-flex group items-center gap-2 bg-[color:var(--color-button)] px-5 py-2.5 text-[11px] uppercase tracking-[0.14em] text-[color:var(--color-ivory)] shadow-[0_1px_0_rgba(32,33,32,0.08)] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[color:var(--color-button-hover)] active:translate-y-px"
           >
             Join Thinking Machines
           </Link>
@@ -116,7 +116,7 @@ export function Header() {
       >
         <div className="min-h-0">
           <nav aria-label="Mobile" className="px-5 py-6 sm:px-8">
-            <ul className="flex flex-col gap-4 text-[18px] font-medium">
+            <ul className="font-link flex flex-col gap-5 text-[16px] uppercase tracking-[0.12em]">
               {navItems.map((item) => (
                 <li key={item.label}>
                   <Link
@@ -131,7 +131,7 @@ export function Header() {
                     {item.active && (
                       <span
                         aria-hidden
-                        className="h-1.5 w-1.5 bg-[color:var(--color-persimmon)]"
+                        className="h-1.5 w-1.5 bg-[color:var(--color-button)]"
                       />
                     )}
                     {item.label}
@@ -143,7 +143,7 @@ export function Header() {
             <Link
               href="#"
               onClick={() => setOpen(false)}
-              className="mt-7 inline-flex w-full items-center justify-center gap-2 bg-[color:var(--color-persimmon)] px-5 py-3 text-[14px] font-medium text-[color:var(--color-ivory)] sm:hidden"
+              className="font-link mt-7 inline-flex w-full items-center justify-center gap-2 bg-[color:var(--color-button)] px-5 py-3 text-[12px] uppercase tracking-[0.14em] text-[color:var(--color-ivory)] sm:hidden"
             >
               Join Thinking Machines
             </Link>
