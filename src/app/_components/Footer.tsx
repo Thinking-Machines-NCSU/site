@@ -43,7 +43,7 @@ function NeuronMark() {
 export function Footer() {
   return (
     <footer className="border-t border-[color:var(--color-copper)]/15 bg-[color:var(--color-background)]">
-      <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 py-3 sm:px-10">
+      <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-4 sm:px-8 md:px-10 lg:px-14">
         <Link href="/" className="flex items-center gap-2.5">
           <Image src="/TMNewLogo.png" alt="" width={24} height={24} />
           <span className="font-display text-[13px] tracking-[0.02em] text-[color:var(--color-ink)]">

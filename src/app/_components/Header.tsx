@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 
 const navItems = [
   { label: "Home", href: "/", active: true },
@@ -10,13 +13,28 @@ const navItems = [
 ];
 
 export function Header() {
+  const [open, setOpen] = useState(false);
+  const sheetRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    const firstLink = sheetRef.current?.querySelector<HTMLElement>("a");
+    firstLink?.focus();
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
-    <header className="sticky top-0 z-40 bg-[color:var(--color-background)]/85 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-8 px-6 py-5 sm:px-10">
+    <header className="sticky top-0 z-40 bg-[color:var(--color-background)]/90 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-6 px-5 py-4 sm:px-8 md:px-10 md:py-5 lg:px-14">
         <Link
           href="/"
           aria-label="Thinking Machines — Home"
           className="flex items-center gap-3"
+          onClick={() => setOpen(false)}
         >
           <Image
             src="/TMNewLogo.png"
@@ -34,7 +52,7 @@ export function Header() {
         </Link>
 
         <nav aria-label="Primary" className="hidden md:block">
-          <ul className="flex items-center gap-9 text-[14px] text-[color:var(--color-ink-soft)]">
+          <ul className="flex items-center gap-8 text-[14px] text-[color:var(--color-ink-soft)]">
             {navItems.map((item) => (
               <li key={item.label}>
                 <Link
@@ -52,12 +70,85 @@ export function Header() {
           </ul>
         </nav>
 
-        <Link
-          href="#"
-          className="group inline-flex items-center gap-2 bg-[color:var(--color-persimmon)] px-5 py-2.5 text-[13px] font-medium text-[color:var(--color-ivory)] shadow-[0_1px_0_rgba(32,33,32,0.08)] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#c64812] active:translate-y-px"
-        >
-          Join Thinking Machines
-        </Link>
+        <div className="flex items-center gap-2">
+          <Link
+            href="#"
+            className="hidden sm:inline-flex group items-center gap-2 bg-[color:var(--color-persimmon)] px-5 py-2.5 text-[13px] font-medium text-[color:var(--color-ivory)] shadow-[0_1px_0_rgba(32,33,32,0.08)] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#c64812] active:translate-y-px"
+          >
+            Join Thinking Machines
+          </Link>
+
+          <button
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen((v) => !v)}
+            className="md:hidden inline-flex h-11 w-11 items-center justify-center border border-[color:var(--color-ink)]/20 text-[color:var(--color-ink)] transition-colors hover:border-[color:var(--color-persimmon)]/60"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              {open ? (
+                <path
+                  d="M3 3l12 12M15 3L3 15"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+              ) : (
+                <path
+                  d="M2 5h14M2 9h14M2 13h14"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+              )}
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="mobile-nav"
+        ref={sheetRef}
+        className={`md:hidden grid overflow-hidden border-t border-[color:var(--color-copper)]/15 transition-[grid-template-rows] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div className="min-h-0">
+          <nav aria-label="Mobile" className="px-5 py-6 sm:px-8">
+            <ul className="flex flex-col gap-4 text-[18px] font-medium">
+              {navItems.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className={`inline-flex items-center gap-3 ${
+                      item.active
+                        ? "text-[color:var(--color-ink)]"
+                        : "text-[color:var(--color-ink-soft)] hover:text-[color:var(--color-ink)]"
+                    }`}
+                  >
+                    {item.active && (
+                      <span
+                        aria-hidden
+                        className="h-1.5 w-1.5 bg-[color:var(--color-persimmon)]"
+                      />
+                    )}
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <Link
+              href="#"
+              onClick={() => setOpen(false)}
+              className="mt-7 inline-flex w-full items-center justify-center gap-2 bg-[color:var(--color-persimmon)] px-5 py-3 text-[14px] font-medium text-[color:var(--color-ivory)] sm:hidden"
+            >
+              Join Thinking Machines
+            </Link>
+          </nav>
+        </div>
       </div>
     </header>
   );

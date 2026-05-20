@@ -13,6 +13,9 @@
   --color-ink-mute: #5a534a;
   --color-line: #d8c6a3;
   --color-line-soft: #e6d6b3;
+
+  --panel-pad-x: clamp(24px, 4.5vw, 64px);
+  --panel-pad-y: clamp(40px, 6vw, 88px);
 }
 
 @theme inline {
@@ -79,4 +82,70 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* Panel-split section system —
+   each section is two hard-edged half-panels (text + media).
+   Tones decide background + body text color; accent rule colors come along.
+*/
+.panel-cream {
+  background: var(--color-background);
+  color: var(--color-ink);
+  --panel-mute: var(--color-ink-mute);
+  --panel-accent: var(--color-persimmon);
+  --panel-rule: var(--color-copper);
+}
+.panel-sand {
+  background: var(--color-sand);
+  color: var(--color-ink);
+  --panel-mute: var(--color-ink-mute);
+  --panel-accent: var(--color-persimmon);
+  --panel-rule: var(--color-copper);
+}
+.panel-persimmon {
+  background: var(--color-persimmon);
+  color: var(--color-ivory);
+  --panel-mute: color-mix(in oklch, var(--color-ivory) 78%, transparent);
+  --panel-accent: var(--color-gold);
+  --panel-rule: color-mix(in oklch, var(--color-ivory) 55%, transparent);
+}
+.panel-ink {
+  background: var(--color-ink);
+  color: var(--color-ivory);
+  --panel-mute: color-mix(in oklch, var(--color-ivory) 70%, transparent);
+  --panel-accent: var(--color-copper);
+  --panel-rule: color-mix(in oklch, var(--color-copper) 70%, transparent);
+}
+
+/* Kicker tonal variant for dark / saturated panels */
+.kicker--ivory {
+  color: color-mix(in oklch, var(--color-ivory) 82%, transparent);
+}
+
+/* Arrow link that picks up panel accent color via currentColor */
+.panel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 14px;
+  font-weight: 500;
+  color: currentColor;
+  transition: color 200ms ease;
+}
+.panel-link:hover {
+  color: var(--panel-accent);
+}
+.panel-link__icon {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in oklch, currentColor 30%, transparent);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms ease;
+}
+.panel-link:hover .panel-link__icon {
+  transform: translateX(2px);
+  border-color: color-mix(in oklch, var(--panel-accent) 60%, transparent);
 }

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import timeSeries from "../../../public/time-series-new.png";
 import { FadeIn } from "./FadeIn";
-import { SectionHeader } from "./SectionHeader";
+import { Panel } from "./Panel";
 
 const weeks = [
   {
@@ -29,85 +29,84 @@ const weeks = [
 
 export function Events() {
   return (
-    <section id="events" className="relative overflow-hidden bg-[color:var(--color-background)]">
-      {/* Section-absolute image — anchored to viewport right at every width on md+.
-          On mobile (< md) it stacks below text via flow. */}
-      <div className="relative aspect-[2/1] w-full overflow-hidden md:absolute md:inset-y-0 md:right-0 md:left-[50%] md:aspect-auto md:h-auto md:w-auto lg:left-[58.333%]">
+    <Panel
+      id="events"
+      tone="sand"
+      kicker="Events"
+      title={<>Fall &rsquo;26</>}
+      eyebrow="A semester of building, in public."
+      media={
         <Image
           src={timeSeries}
           alt="Copper waves and training-loss curves overlaid with calculus annotations"
           fill
-          sizes="(min-width: 768px) 50vw, 100vw"
+          sizes="(min-width: 1024px) 58vw, 100vw"
           className="object-cover object-center"
         />
-      </div>
-
-      <div className="relative mx-auto grid max-w-[1280px] grid-cols-1 md:grid-cols-12">
-        <div className="px-6 py-12 sm:px-10 md:col-span-5 md:py-14">
-          <FadeIn>
-            <p className="kicker mb-5 text-[color:var(--color-persimmon)]">Events</p>
-            <SectionHeader
-              title="Fall &rsquo;26"
-              kicker="A semester of building, in public."
-            />
-          </FadeIn>
-
-          <ol className="relative mt-12">
-            {weeks.map((week, i) => {
-              const n = String(i + 1).padStart(2, "0");
-              const isLast = i === weeks.length - 1;
-              return (
-                <FadeIn key={week.title} as="li" delay={i * 90} className="relative pl-[120px] pb-9 last:pb-0">
-                  <div className="absolute left-0 top-0 w-[92px]">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[color:var(--color-ink-mute)]">
-                      Week {n}
-                    </p>
-                  </div>
-
-                  <span
-                    aria-hidden
-                    className="absolute left-[105px] top-[3px] block h-3 w-3 border border-[color:var(--color-persimmon)] bg-[color:var(--color-ivory)]"
-                  />
-
-                  {!isLast && (
-                    <span
-                      aria-hidden
-                      className="absolute left-[110px] top-[18px] bottom-[-12px] w-px bg-[color:var(--color-copper)]/45"
-                    />
-                  )}
-
-                  <h3 className="font-display text-[19px] leading-[1.3] tracking-[-0.005em] text-[color:var(--color-ink)]">
-                    {week.title}
-                  </h3>
-                  <p className="mt-1.5 max-w-[38ch] text-[14px] leading-[1.6] text-[color:var(--color-ink-mute)]">
-                    {week.body}
-                  </p>
-                </FadeIn>
-              );
-            })}
-          </ol>
-
-          <FadeIn delay={weeks.length * 90}>
-            <Link
-              href="#events"
-              className="group mt-12 inline-flex items-center gap-3 text-[14px] font-medium text-[color:var(--color-ink)] transition-colors hover:text-[color:var(--color-persimmon)]"
+      }
+    >
+      <ol className="relative">
+        {weeks.map((week, i) => {
+          const n = String(i + 1).padStart(2, "0");
+          const isLast = i === weeks.length - 1;
+          return (
+            <FadeIn
+              key={week.title}
+              as="li"
+              delay={i * 90}
+              className="relative pl-[108px] pb-8 last:pb-0"
             >
-              See full schedule
-              <span className="inline-flex h-7 w-7 items-center justify-center border border-[color:var(--color-ink)]/25 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:border-[color:var(--color-persimmon)]/60">
-                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-                  <path
-                    d="M1 5h7M5 1l4 4-4 4"
-                    stroke="currentColor"
-                    strokeWidth="1.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
-            </Link>
-          </FadeIn>
-        </div>
-      </div>
-    </section>
+              <div className="absolute left-0 top-0 w-[80px]">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[color:var(--panel-mute)]">
+                  Week {n}
+                </p>
+              </div>
+
+              <span
+                aria-hidden
+                className="absolute left-[92px] top-[3px] block h-3 w-3 border border-[color:var(--color-persimmon)] bg-[color:var(--color-ivory)]"
+              />
+
+              {!isLast && (
+                <span
+                  aria-hidden
+                  className="absolute left-[97px] top-[18px] bottom-[-8px] w-px bg-[color:var(--panel-rule)]"
+                />
+              )}
+
+              <h3 className="font-display text-[19px] leading-[1.3] tracking-[-0.005em]">
+                {week.title}
+              </h3>
+              <p className="mt-1.5 max-w-[40ch] text-[14px] leading-[1.6] text-[color:var(--panel-mute)]">
+                {week.body}
+              </p>
+            </FadeIn>
+          );
+        })}
+      </ol>
+
+      <FadeIn delay={weeks.length * 90} className="mt-10">
+        <Link href="#events" className="panel-link">
+          See full schedule
+          <span className="panel-link__icon">
+            <svg
+              width="10"
+              height="10"
+              viewBox="0 0 10 10"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M1 5h7M5 1l4 4-4 4"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
+        </Link>
+      </FadeIn>
+    </Panel>
   );
 }
