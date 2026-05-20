@@ -14,6 +14,7 @@ const navItems = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const sheetRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -27,8 +28,21 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 80);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-40 bg-[color:var(--color-background)]/90 backdrop-blur-sm">
+    <header
+      className={`sticky top-0 z-40 transition-[background-color,backdrop-filter] duration-300 ${
+        scrolled || open
+          ? "bg-[color:var(--color-background)]/90 backdrop-blur-sm"
+          : "bg-transparent"
+      }`}
+    >
       <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-6 px-5 py-4 sm:px-8 md:px-10 md:py-5 lg:px-14">
         <Link
           href="/"

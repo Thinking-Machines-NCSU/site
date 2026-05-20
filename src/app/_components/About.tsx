@@ -64,7 +64,7 @@ export function About() {
         </>
       }
     >
-      <FadeIn>
+      <FadeIn variant="blur" delay={200}>
         <p className="max-w-[44ch] text-[15.5px] leading-[1.75] text-[color:var(--panel-mute)]">
           Thinking Machines is a growing group of NCSU students passionate
           about artificial intelligence and systems.
@@ -73,7 +73,7 @@ export function About() {
 
       <ul className="mt-9 space-y-6">
         {facts.map((fact, i) => (
-          <FadeIn as="li" key={i} delay={i * 80} className="flex gap-5">
+          <FadeIn variant="blur" as="li" key={i} delay={360 + i * 110} className="flex gap-5">
             <div className="mt-0.5 h-7 w-7 shrink-0">
               <fact.Icon />
             </div>

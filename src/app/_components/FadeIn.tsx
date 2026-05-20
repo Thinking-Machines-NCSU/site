@@ -2,14 +2,23 @@
 
 import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
 
+type Variant = "fade" | "blur" | "scale" | "rise";
+
 interface FadeInProps {
   children: ReactNode;
   delay?: number;
   as?: ElementType;
   className?: string;
+  variant?: Variant;
 }
 
-export function FadeIn({ children, delay = 0, as: Tag = "div", className = "" }: FadeInProps) {
+export function FadeIn({
+  children,
+  delay = 0,
+  as: Tag = "div",
+  className = "",
+  variant = "fade",
+}: FadeInProps) {
   const ref = useRef<HTMLElement | null>(null);
   const [visible, setVisible] = useState(false);
 
@@ -23,7 +32,7 @@ export function FadeIn({ children, delay = 0, as: Tag = "div", className = "" }:
           io.disconnect();
         }
       },
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -33,9 +42,7 @@ export function FadeIn({ children, delay = 0, as: Tag = "div", className = "" }:
     <Tag
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-[opacity,transform] duration-[700ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
-      } ${className}`}
+      className={`reveal reveal--${variant} ${visible ? "is-visible" : "is-hidden"} ${className}`}
     >
       {children}
     </Tag>

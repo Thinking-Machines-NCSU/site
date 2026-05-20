@@ -4,7 +4,7 @@ import { Panel } from "./Panel";
 export function HowWeThink() {
   return (
     <Panel
-      tone="ink"
+      tone="cream"
       title="How We Think"
       eyebrow="Understanding neural systems by building them."
       media={
@@ -23,16 +23,16 @@ export function HowWeThink() {
         </video>
       }
     >
-      <FadeIn className="max-w-[44ch] space-y-4 text-[15.5px] leading-[1.75] text-[color:var(--panel-mute)]">
-        <p>
+      <div className="max-w-[44ch] space-y-4 text-[15.5px] leading-[1.75] text-[color:var(--panel-mute)]">
+        <FadeIn variant="blur" delay={200} as="p">
           We learn backpropagation, train on GPUs, benchmark performance, and
           experiment to understand how models actually work.
-        </p>
-        <p>
+        </FadeIn>
+        <FadeIn variant="blur" delay={340} as="p">
           We believe the best way to learn AI is by building it, one weight
           update, one tokenizer, one training run at a time.
-        </p>
-      </FadeIn>
+        </FadeIn>
+      </div>
     </Panel>
   );
 }

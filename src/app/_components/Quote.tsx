@@ -8,6 +8,7 @@ export function Quote() {
     <Panel
       tone="persimmon"
       kicker="Manifesto"
+      textured
       media={
         <Image
           src={calculus}
@@ -18,20 +19,27 @@ export function Quote() {
         />
       }
     >
-      <FadeIn>
-        <blockquote>
-          <p
-            className="font-display text-[clamp(32px,5.2vw,64px)] leading-[1.1] tracking-[-0.01em]"
-            style={{ textWrap: "balance" }}
-          >
+      <blockquote>
+        <FadeIn
+          variant="blur"
+          delay={150}
+          as="p"
+          className="font-display text-[clamp(32px,5.2vw,64px)] leading-[1.1] tracking-[-0.01em]"
+        >
+          <span style={{ textWrap: "balance" }}>
             &ldquo;What I cannot create, I do not understand.&rdquo;
-          </p>
-          <footer className="mt-7 flex items-center gap-3 text-[14px] text-[color:var(--panel-mute)]">
-            <span className="h-px w-8 bg-[color:var(--panel-rule)]" />
-            Richard Feynman
-          </footer>
-        </blockquote>
-      </FadeIn>
+          </span>
+        </FadeIn>
+        <FadeIn
+          variant="fade"
+          delay={550}
+          as="footer"
+          className="mt-7 flex items-center gap-3 text-[14px] text-[color:var(--panel-mute)]"
+        >
+          <span className="h-px w-8 bg-[color:var(--panel-rule)]" />
+          Richard Feynman
+        </FadeIn>
+      </blockquote>
     </Panel>
   );
 }

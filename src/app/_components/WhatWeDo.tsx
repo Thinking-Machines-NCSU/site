@@ -50,8 +50,9 @@ export function WhatWeDo() {
           return (
             <FadeIn
               key={item.title}
+              variant="blur"
               as="li"
-              delay={i * 80}
+              delay={300 + i * 95}
               className="relative pl-[88px] pb-7 last:pb-0"
             >
               <div className="absolute left-0 top-0 w-[60px]">

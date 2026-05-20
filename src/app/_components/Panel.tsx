@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { FadeIn } from "./FadeIn";
 
 type Tone = "cream" | "sand" | "persimmon" | "ink";
 type Split = "5-7" | "6-6" | "7-5";
@@ -13,6 +14,7 @@ interface PanelProps {
   media: ReactNode;
   reverse?: boolean;
   split?: Split;
+  textured?: boolean;
 }
 
 const toneClass: Record<Tone, string> = {
@@ -47,11 +49,12 @@ export function Panel({
   media,
   reverse = false,
   split = "5-7",
+  textured = false,
 }: PanelProps) {
   return (
     <section
       id={id}
-      className={`${toneClass[tone]} grid grid-cols-1 ${
+      className={`${toneClass[tone]}${textured ? " panel-textured" : ""} relative grid grid-cols-1 ${
         reverse ? splitMap[split].reverse : splitMap[split].normal
       }`}
     >
@@ -61,7 +64,9 @@ export function Panel({
         }`}
       >
         {kicker ? (
-          <p
+          <FadeIn
+            variant="fade"
+            as="p"
             className={`kicker mb-6 ${
               tone === "persimmon" || tone === "ink"
                 ? "kicker--ivory"
@@ -69,19 +74,29 @@ export function Panel({
             }`}
           >
             {kicker}
-          </p>
+          </FadeIn>
         ) : null}
 
         {title ? (
-          <h2 className="font-display text-[clamp(34px,5vw,56px)] leading-[1.05] tracking-[-0.01em]">
+          <FadeIn
+            variant="blur"
+            delay={kicker ? 120 : 0}
+            as="h2"
+            className="font-display text-[clamp(34px,5vw,56px)] leading-[1.05] tracking-[-0.01em]"
+          >
             {title}
-          </h2>
+          </FadeIn>
         ) : null}
 
         {eyebrow ? (
-          <p className="font-display mt-4 text-[clamp(18px,1.9vw,22px)] leading-[1.3] text-[color:var(--panel-accent)]">
+          <FadeIn
+            variant="blur"
+            delay={title ? 280 : kicker ? 160 : 0}
+            as="p"
+            className="font-display mt-4 text-[clamp(18px,1.9vw,22px)] leading-[1.3] text-[color:var(--panel-accent)]"
+          >
             {eyebrow}
-          </p>
+          </FadeIn>
         ) : null}
 
         {children ? <div className="mt-8">{children}</div> : null}
@@ -92,7 +107,9 @@ export function Panel({
           reverse ? "lg:order-1" : ""
         }`}
       >
-        {media}
+        <FadeIn variant="scale" className="absolute inset-0">
+          {media}
+        </FadeIn>
       </div>
     </section>
   );
