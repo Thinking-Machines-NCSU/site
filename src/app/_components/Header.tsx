@@ -2,20 +2,20 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const navItems = [
-  { label: "Home", href: "/", active: true },
-  { label: "Team", href: "#team" },
-  { label: "Events", href: "#events" },
-  { label: "Contact", href: "#contact" },
-  { label: "Projects", href: "#projects" },
+  { label: "Home", href: "/" },
+  { label: "Team", href: "/team" },
+  { label: "Contact", href: "mailto:thinkingmachines-org@ncsu.edu" },
 ];
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const sheetRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     if (!open) return;
@@ -72,7 +72,7 @@ export function Header() {
                 <Link
                   href={item.href}
                   className={
-                    item.active
+                    pathname === item.href
                       ? "relative text-[color:var(--color-ink)] after:absolute after:-bottom-1.5 after:left-1/2 after:h-1 after:w-1 after:-translate-x-1/2 after:bg-[color:var(--color-button)]"
                       : "transition-colors hover:text-[color:var(--color-ink)]"
                   }
@@ -86,7 +86,7 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <Link
-            href="#"
+            href="https://linktr.ee/thinkingmachines"
             className="font-link hidden sm:inline-flex group items-center gap-2 bg-[color:var(--color-button)] px-5 py-2.5 text-[11px] uppercase tracking-[0.14em] text-[color:var(--color-ivory)] shadow-[0_1px_0_rgba(32,33,32,0.08)] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[color:var(--color-button-hover)] active:translate-y-px"
           >
             Join Thinking Machines
@@ -137,12 +137,12 @@ export function Header() {
                     href={item.href}
                     onClick={() => setOpen(false)}
                     className={`inline-flex items-center gap-3 ${
-                      item.active
+                      pathname === item.href
                         ? "text-[color:var(--color-ink)]"
                         : "text-[color:var(--color-ink-soft)] hover:text-[color:var(--color-ink)]"
                     }`}
                   >
-                    {item.active && (
+                    {pathname === item.href && (
                       <span
                         aria-hidden
                         className="h-1.5 w-1.5 bg-[color:var(--color-button)]"
@@ -155,7 +155,7 @@ export function Header() {
             </ul>
 
             <Link
-              href="#"
+              href="https://linktr.ee/thinkingmachines"
               onClick={() => setOpen(false)}
               className="font-link mt-7 inline-flex w-full items-center justify-center gap-2 bg-[color:var(--color-button)] px-5 py-3 text-[12px] uppercase tracking-[0.14em] text-[color:var(--color-ivory)] sm:hidden"
             >

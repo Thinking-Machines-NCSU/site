@@ -3,10 +3,8 @@ import Link from "next/link";
 
 const footerNav = [
   { label: "Home", href: "/" },
-  { label: "Team", href: "#team" },
-  { label: "Events", href: "#events" },
-  { label: "Contact", href: "#contact" },
-  { label: "Projects", href: "#projects" },
+  { label: "Team", href: "/team" },
+  { label: "Contact", href: "mailto:thinkingmachines-org@ncsu.edu" },
 ];
 
 function NeuronMark() {
@@ -52,7 +50,7 @@ export function Footer() {
         </Link>
 
         <p className="font-link text-[10px] uppercase tracking-[0.14em] text-[color:var(--color-ink-mute)]">
-          NCSU &middot; Curious minds, neural systems.
+          NC State&rsquo;s AI Club
         </p>
 
         <nav aria-label="Footer">

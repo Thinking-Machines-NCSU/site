@@ -29,7 +29,7 @@ const items = [
 export function WhatWeDo() {
   return (
     <Panel
-      tone="persimmon"
+      tone="ink"
       title="What We Do"
       media={
         <div className="absolute inset-0 bg-[color:var(--color-ink)] overflow-hidden">
@@ -53,32 +53,33 @@ export function WhatWeDo() {
               variant="blur"
               as="li"
               delay={300 + i * 95}
-              className="relative pl-[88px] pb-7 last:pb-0"
+              className="relative grid grid-cols-[72px_20px_minmax(0,1fr)] gap-x-5 pb-8 last:pb-0"
             >
-              <div className="absolute left-0 top-0 w-[60px]">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[color:var(--panel-mute)]">
-                  {n}
-                </p>
+              <div className="self-start font-mono text-[11px] uppercase tracking-[0.18em] leading-[1.55]">
+                <div className="text-[color:var(--color-persimmon)]">{n}</div>
               </div>
 
-              <span
-                aria-hidden
-                className="absolute left-[72px] top-[3px] block h-3 w-3 border border-[color:var(--color-gold)] bg-[color:var(--color-persimmon)]"
-              />
-
-              {!isLast && (
+              <div className="relative">
                 <span
                   aria-hidden
-                  className="absolute left-[77px] top-[18px] bottom-[-8px] w-px bg-[color:var(--panel-rule)]"
+                  className="absolute top-[5px] left-1/2 z-10 block h-[10px] w-[10px] -translate-x-1/2 rounded-full border border-[color:var(--color-persimmon)] bg-[color:var(--color-ink)]"
                 />
-              )}
+                {!isLast && (
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute left-1/2 top-[20px] -bottom-[28px] -translate-x-1/2 w-px bg-[color:color-mix(in_oklch,var(--color-ivory)_32%,transparent)]"
+                  />
+                )}
+              </div>
 
-              <h3 className="font-display text-[19px] leading-[1.3] tracking-[-0.005em] text-[color:var(--color-ivory)]">
-                {item.title}
-              </h3>
-              <p className="mt-1.5 max-w-[42ch] text-[14px] leading-[1.6] text-[color:var(--panel-mute)]">
-                {item.body}
-              </p>
+              <div className="self-start">
+                <h3 className="font-display text-[16px] font-medium leading-[1.3] tracking-[0.005em] text-[color:var(--color-ivory)]">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 max-w-[42ch] text-[13.5px] leading-[1.55] text-[color:color-mix(in_oklch,var(--color-ivory)_65%,transparent)]">
+                  {item.body}
+                </p>
+              </div>
             </FadeIn>
           );
         })}

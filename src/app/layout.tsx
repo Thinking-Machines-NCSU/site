@@ -22,17 +22,42 @@ const azeretMono = Azeret_Mono({
   display: "swap",
 });
 
+const description =
+  "Thinking Machines is NC State's AI club. Discuss AI and ML news, learn something new, and get hands-on with our flagship models, or pitch your own ML project. Open to all NCSU students. Tuesdays at 6:30pm, Fitts-Woolard Rm 2121.";
+
 export const metadata: Metadata = {
-  title: "Thinking Machines — NCSU",
-  description:
-    "We're Thinking Machines building Thinking Machines. A growing group of NCSU students training deep neural nets and shipping real work. Fridays at 5pm, Albright Entrepreneurship Garage.",
-  metadataBase: new URL("https://thinkingmachines.local"),
+  metadataBase: new URL("https://www.thinkingmachinesncsu.org"),
+  title: {
+    default: "Thinking Machines | NC State AI Club",
+    template: "%s | Thinking Machines, NC State AI Club",
+  },
+  description,
+  applicationName: "Thinking Machines",
+  keywords: [
+    "NC State AI club",
+    "NCSU AI club",
+    "NC State machine learning club",
+    "NCSU machine learning",
+    "artificial intelligence club Raleigh",
+    "NC State student organization",
+    "deep learning",
+    "Thinking Machines NCSU",
+  ],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Thinking Machines — NCSU",
-    description:
-      "A growing group of NCSU students training deep neural nets and shipping real work.",
+    title: "Thinking Machines | NC State AI Club",
+    description,
+    url: "/",
+    siteName: "Thinking Machines, NC State AI Club",
+    locale: "en_US",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Thinking Machines | NC State AI Club",
+    description,
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({

@@ -15,6 +15,7 @@ interface PanelProps {
   reverse?: boolean;
   split?: Split;
   textured?: boolean;
+  mediaClassName?: string;
 }
 
 const toneClass: Record<Tone, string> = {
@@ -50,6 +51,7 @@ export function Panel({
   reverse = false,
   split = "5-7",
   textured = false,
+  mediaClassName = "min-h-[clamp(240px,42vw,520px)]",
 }: PanelProps) {
   return (
     <section
@@ -103,7 +105,7 @@ export function Panel({
       </div>
 
       <div
-        className={`relative min-h-[clamp(240px,42vw,520px)] overflow-hidden ${
+        className={`relative ${mediaClassName} overflow-hidden ${
           reverse ? "lg:order-1" : ""
         }`}
       >

@@ -1,13 +1,24 @@
-import Image from "next/image";
-import team from "../../../public/team-new.jpg";
+import Link from "next/link";
+import teampic from "../../../public/teampic.jpg";
+import nvidia from "../../../public/nvida.jpg";
+import postNvidia from "../../../public/post-nvidia.jpg";
+import gallery from "../../../public/last-ingallery.jpg";
 import { FadeIn } from "./FadeIn";
+import { Gallery } from "./Gallery";
 import { Panel } from "./Panel";
+
+const photos = [
+  { src: teampic, alt: "Thinking Machines members together" },
+  { src: nvidia, alt: "Thinking Machines NVIDIA guest talk" },
+  { src: postNvidia, alt: "Members after the NVIDIA talk" },
+  { src: gallery, alt: "Thinking Machines members in the gallery" },
+];
 
 const stroke = "#dc5419";
 
 const facts = [
   {
-    body: "We meet every Friday at 5pm at the NC State Albright Entrepreneurship Garage.",
+    body: "We meet every Tuesday at 6:30pm in Fitts-Woolard Rm 2121.",
     Icon: () => (
       <svg viewBox="0 0 28 28" fill="none" stroke={stroke} strokeWidth="1.3" aria-hidden="true">
         <circle cx="14" cy="14" r="9" />
@@ -25,7 +36,7 @@ const facts = [
     ),
   },
   {
-    body: "Open to all NCSU students who love to learn and build.",
+    body: "Open to all who want to learn and build.",
     Icon: () => (
       <svg viewBox="0 0 28 28" fill="none" stroke={stroke} strokeWidth="1.3" aria-hidden="true">
         <circle cx="11" cy="11" r="3" />
@@ -44,30 +55,21 @@ export function About() {
       title="About Us"
       reverse
       split="5-7"
-      media={
-        <>
-          <Image
-            src={team}
-            alt="Members of the Thinking Machines club gathered on a staircase in the NC State Entrepreneurship Garage"
-            fill
-            sizes="(min-width: 1024px) 58vw, 100vw"
-            placeholder="blur"
-            className="object-cover object-top"
-          />
-          <div
-            aria-hidden
-            className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[color:var(--color-ink)]/55 to-transparent"
-          />
-          <span className="kicker kicker--ivory absolute bottom-5 left-5">
-            Fall &rsquo;26
-          </span>
-        </>
-      }
+      media={<Gallery photos={photos} />}
+      mediaClassName="aspect-[4/3] lg:aspect-auto lg:min-h-[520px]"
     >
       <FadeIn variant="blur" delay={200}>
         <p className="max-w-[44ch] text-[15.5px] leading-[1.75] text-[color:var(--panel-mute)]">
-          Thinking Machines is a growing group of NCSU students passionate
-          about artificial intelligence and systems.
+          Founded by the creators of{" "}
+          <Link
+            href="https://www.unboundedlab.com/blog/bartholomew"
+            className="underline decoration-[color:var(--panel-accent)] underline-offset-4 hover:text-[color:var(--color-ink)]"
+          >
+            Bartholomew: A Vintage LLM
+          </Link>
+          , we saw that NCSU needed a club focusing on the hottest field right
+          now: AI. We want to be a community for those passionate about
+          artificial intelligence.
         </p>
       </FadeIn>
 
