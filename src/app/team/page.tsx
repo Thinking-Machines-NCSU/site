@@ -10,7 +10,21 @@ export const metadata: Metadata = {
   description:
     "Meet the officers of Thinking Machines, NC State's AI club, and get in touch at thinkingmachines-org@ncsu.edu.",
   alternates: { canonical: "/team" },
-  openGraph: { url: "/team" },
+  openGraph: {
+    title: "Our Team | Thinking Machines, NC State AI Club",
+    description: "Meet the officers of Thinking Machines, NC State's AI club.",
+    url: "/team",
+    siteName: "Thinking Machines, NC State AI Club",
+    locale: "en_US",
+    type: "website",
+    images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Our Team | Thinking Machines, NC State AI Club",
+    description: "Meet the officers of Thinking Machines, NC State's AI club.",
+    images: ["/opengraph-image.jpg"],
+  },
 };
 
 const email = "thinkingmachines-org@ncsu.edu";
